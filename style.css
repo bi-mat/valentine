@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    /* Nền vũ trụ sâu thẳm */
+    background: radial-gradient(circle at center, #1a163a 0%, #0b0c1b 100%);
+    overflow: hidden; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+#effect-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#gift-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease;
+}
+
+@keyframes floatGift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.gift-box-img {
+    /* 👇👇 SẾP CHỈNH ĐỘ TO CỦA HỘP QUÀ Ở DÒNG DƯỚI NÀY NHÉ 👇👇 */
+    width: 400px; /* Thử thay đổi số 320 này thành 350, 400 hoặc 280 để vừa mắt nhất! */
+    
+    max-width: 90vw;
+    height: auto;
+    animation: floatGift 3s ease-in-out infinite;
+    cursor: pointer;
+    /* Hiệu ứng phát sáng mờ màu hồng */
+    filter: drop-shadow(0 0 25px rgba(255, 51, 102, 0.5));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Rê chuột vào hộp quà bừng sáng */
+.gift-box-img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 45px rgba(255, 51, 102, 0.9));
+}
+
+.open-text {
+    margin-top: 35px;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transition: color 0.3s ease;
+}
+
+.open-text:hover {
+    color: #ff99b3;
+}
+
+/* Hộp quà trượt xuống dưới */
+.slide-down {
+    transform: translateY(120vh) !important;
+    opacity: 0;
+}
+
+.cat-container {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+.cat-container.show {
+    opacity: 1;
+}
+
+.cat-container img {
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
